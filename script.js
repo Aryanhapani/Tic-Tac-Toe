@@ -7,6 +7,7 @@ let msg=document.querySelector(".msg");
 // console.log(msgcontainer,msg);
 
 
+let count=0;
 let turn0=true;
 
 let winpattern=[
@@ -27,40 +28,50 @@ let winpattern=[
 
 let rsetgame=()=>{
     turn0=true;
+    count=0;
     anabled();
     msgcontainer.classList.add("hide");
 
 }
 
-let count=0;
 boxes.forEach((box)=>{
     box.addEventListener("click",()=>{
       //  console.log("hello bro");
       
-      count=count+1;
       
-       
+      
       // console.log(count);
-       
-
-        if(turn0){
-            box.innerHTML="O";
-            turn0=false;
+      
+      
+      if(turn0){
+          box.innerHTML="O";
+          turn0=false;
         }else{
             box.innerHTML="X";
             turn0=true;
         }
-
+        
         box.disabled=true;
+        count=count+1;
 
 
-        checkwinner(count);
+        let iswinner=checkwinner();
+        if(count == 9 && !iswinner){
+            gamedraw();
+        }
+
         
         //console.log(count);
     })
 
 
 })
+
+let gamedraw=()=>{
+    msg.innerText=`no winnner`;
+    msgcontainer.classList.remove("hide");
+    disabled();
+}
 
 
 
